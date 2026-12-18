@@ -1,4 +1,5 @@
 # The Wi-Fi router confesses. One line to /output/entry.txt.
+# It has kept this secret for three firmware updates.
 from pathlib import Path
 
 CONFESSION = (
