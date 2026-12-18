@@ -1,20 +1,22 @@
-# The Wi-Fi router confesses. One line to /output/entry.txt.
-# It has kept this secret for three firmware updates.
+"""The Wi-Fi router confesses, one line for /output/entry.txt.
+
+It has kept this secret for three firmware updates.
+Mark's photos are safe. His rank is another matter.
+"""
+
 from pathlib import Path
 
 CONFESSION = (
-    "Confession: I don't die at 11:47 p.m. by accident, Mark. That's when "
-    "your son starts ranked matches, your daughter backs up 4,000 photos, "
-    "and you ask me to stream in 4K. I fake the outage. It's the only "
-    "break I get."
+    "Mark, I throttled your ranked matches at 11:47 p.m. because your "
+    "phone was uploading 4,000 photos in 4K; the lag was me, protecting "
+    "the house."
 )
 
 
 def main():
-    out_dir = Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    with open(out_dir / "entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(CONFESSION)
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(CONFESSION, encoding="utf-8")
 
 
 if __name__ == "__main__":
